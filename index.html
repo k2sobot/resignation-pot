@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash the pot, or leave it</title>
+<meta name="description" content="What cashing a South African retirement fund costs on resignation, against leaving it, on the 2026/27 SARS tables.">
+<style>
+  body { margin: 0; background: #f1f5f9; color: #1e293b; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 800px; margin: 0 auto; padding: 32px 16px 64px; }
+  .banner { font-size: .8rem; color: #64748b; margin: 0 0 16px; }
+  .tbi-g { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+  .tbi-g * { box-sizing: border-box; }
+  .head { background: #1e293b; color: #fff; padding: 18px 24px; }
+  .head h1 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+  .head p { margin: 4px 0 0; font-size: .85rem; opacity: .75; }
+  .body { padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+  @media (max-width: 680px) { .body { grid-template-columns: 1fr; } }
+  label { display: block; font-size: .82rem; font-weight: 600; color: #374151; margin: 0 0 6px; }
+  .field { margin: 0 0 14px; }
+  input[type="number"], select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: .95rem; background: #fff; color: #1e293b; }
+  input:focus, select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+  .pre, .suf { position: relative; }
+  .pre input { padding-left: 28px; }
+  .suf input { padding-right: 28px; }
+  .pre::before, .suf::after { position: absolute; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: .9rem; pointer-events: none; }
+  .pre::before { content: "R"; left: 12px; }
+  .suf::after { content: "%"; right: 12px; }
+  .hint { margin: 4px 0 0; font-size: .75rem; color: #64748b; }
+  .check label { font-weight: 600; }
+  .check input { width: auto; margin: 0 8px 0 0; }
+  .below { padding: 0 24px 20px; }
+  .results { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 16px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+  .row:last-child { border-bottom: none; }
+  .row span { color: #64748b; font-size: .82rem; }
+  .row b { font-size: .95rem; white-space: nowrap; color: #1e293b; text-align: right; }
+  .row.hero { background: #eff6ff; border-radius: 8px; padding: 14px 12px; margin: 6px 0; border-bottom: none; }
+  .row.hero b { color: #2563eb; font-size: 1.35rem; }
+  .row.punch { background: #ecfdf5; border-radius: 8px; padding: 12px; margin: 6px 0; border-bottom: none; }
+  .row.punch span, .row.punch b { color: #047857; }
+  .row.punch span { font-weight: 600; }
+  .row.warn { background: #fef2f2; border-radius: 8px; padding: 12px; margin: 6px 0; border-bottom: none; }
+  .row.warn span, .row.warn b { color: #b91c1c; }
+  .row.warn span { font-weight: 600; }
+  .row.warn b, .row.punch b { white-space: normal; }
+  .sect { margin: 14px 0 2px; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #94a3b8; }
+  .note, .fine { font-size: .78rem; color: #64748b; margin: 12px 0 0; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; font-size: .85rem; font-weight: 600; color: #334155; }
+  table { width: 100%; border-collapse: collapse; font-size: .82rem; margin-top: 8px; }
+  th, td { text-align: right; padding: 6px 4px; border-bottom: 1px solid #e2e8f0; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: #64748b; font-weight: 600; }
+  .err { color: #b91c1c; font-weight: 600; padding: 12px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="banner">For someone resigning in South Africa, deciding whether to take the vested pot in cash. Not advice. The fund and SARS settle the directive.</p>
+<div class="tbi-g">
+  <div class="head">
+    <h1>Cash the pot, or leave it</h1>
+    <p>The vested pot on the way out, against the same pot left until retirement. 2026/27 tables.</p>
+  </div>
+  <form class="body" id="f" autocomplete="off">
+    <div>
+      <div class="field"><label for="vested">Vested pot</label><div class="pre"><input id="vested" type="number" min="0" step="1000" value="400000" inputmode="numeric"></div><p class="hint">What the fund had on 31 August 2024, plus growth on it. This is the amount a resignation can pay out. Old rules, withdrawal table.</p></div>
+      <div class="field"><label for="savings">Savings pot</label><div class="pre"><input id="savings" type="number" min="0" step="1000" value="18000" inputmode="numeric"></div><p class="hint">One-third of contributions since 1 September 2024. Once a tax year, minimum R2 000, taxed at your marginal rate. A savings withdrawal does not use the lump-sum tables.</p></div>
+      <div class="field"><label for="locked">Retirement pot</label><div class="pre"><input id="locked" type="number" min="0" step="1000" value="72000" inputmode="numeric"></div><p class="hint">Two-thirds of contributions since 1 September 2024. Resignation does not open it.</p></div>
+      <div class="field"><label for="income">Taxable income this year</label><div class="pre"><input id="income" type="number" min="0" step="1000" value="400000" inputmode="numeric"></div><p class="hint">Before this withdrawal. Sets the marginal rate on the savings pot, and the rate on later interest and capital gains.</p></div>
+      <div class="field"><label for="age">Age</label><select id="age"><option value="0" selected>Under 65</option><option value="1">65 to 74</option><option value="2">75 or older</option></select><p class="hint">Rebates and the interest exemption. The lump-sum tables do not use age.</p></div>
+      <div class="field"><label for="prior">Lump sums already taken, lifetime</label><div class="pre"><input id="prior" type="number" min="0" step="1000" value="0" inputmode="numeric"></div><p class="hint">Withdrawal lump sums since March 2009, retirement lump sums since October 2007, and severance since March 2011. Not savings-pot withdrawals.</p></div>
+    </div>
+    <div>
+      <div class="field"><label for="years">Years until you would have retired</label><input id="years" type="number" min="1" max="50" step="1" value="20" inputmode="numeric"><p class="hint">How long the pot is left alone. This is a resignation before retirement, not the retirement day itself.</p></div>
+      <div class="field"><label for="ret">Return a year, if it stays invested</label><div class="suf"><input id="ret" type="number" min="-20" max="30" step="0.1" value="10" inputmode="decimal"></div><p class="hint">The same rate inside the fund and outside it, so the comparison is the tax, not a cleverer portfolio. 10% is an example, not a forecast.</p></div>
+      <div class="field"><label for="infl">Inflation</label><div class="suf"><input id="infl" type="number" min="0" max="25" step="0.1" value="5" inputmode="decimal"></div><p class="hint">Used only to show the future rands in today’s money.</p></div>
+      <div class="field"><label for="yield">Dividend yield, if you invest the cash yourself</label><div class="suf"><input id="yield" type="number" min="0" max="20" step="0.1" value="2.5" inputmode="decimal"></div><p class="hint">Part of the return above, paid as dividends. 20% dividends tax comes off, and what is reinvested is cost, not a second gain.</p></div>
+      <div class="field"><label for="bank">Bank rate, if the cash just sits</label><div class="suf"><input id="bank" type="number" min="0" max="20" step="0.1" value="6" inputmode="decimal"></div><p class="hint">Interest above the exemption (R23 800, or R34 500 from 65) is taxed on top of your salary. Assumes the exemption is not already used.</p></div>
+      <div class="field check"><label for="fullCash"><input id="fullCash" type="checkbox"> This vested pot can be taken in full at retirement</label><p class="hint">Provident fund members who were 55 or older on 1 March 2021. Leave it off for a pension fund or a retirement annuity. It does not free the retirement pot.</p></div>
+    </div>
+  </form>
+  <div class="below">
+    <div class="results" id="out" aria-live="polite"></div>
+    <p class="note">Leaving it includes a transfer to a preservation fund or a new employer’s fund. The growth assumption is the same either way. Fund fees are not in these numbers. A fee comes off both paths if you were going to hold the same fund; it comes off only the inside path if the outside account is cheaper. The two-thirds that buys an income is not cash, and the income is taxed when it is paid.</p>
+    <p class="fine">2026/27, 1 March 2026 to 28 February 2027, as SARS publishes it. Withdrawal: first R27 500 at 0%, then 18% to R726 000, 27% to R1 089 000, 36% above. Retirement lump sums: first R550 000 at 0% since 1 October 2007, then 18% to R770 000, 27% to R1 155 000, 36% above. Income tax: 18% to R245 100, up to 45% above R1 878 600. Rebates R17 820 / R9 765 / R3 249. A whole fund of R360 000 or less at retirement can be taken in cash, the 2026 Budget annuitisation threshold. Educational estimate only.</p>
+  </div>
+</div>
+</div>
+<script src="calc.js"></script>
+<script>
+(function () {
+  "use strict";
+  var ids = ["vested", "savings", "locked", "income", "prior", "years", "ret", "infl", "yield", "bank", "age", "fullCash"];
+
+  function esc(s) {
+    return String(s).replace(/[&<>]/g, function (c) {
+      if (c === "&") return "&amp;";
+      if (c === "<") return "&lt;";
+      return "&gt;";
+    });
+  }
+  function money(n) {
+    var neg = n < 0;
+    var r = Math.round(Math.abs(n));
+    return (neg ? "\u2212R" : "R") + String(r).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+  }
+  function row(label, value, cls) {
+    return '<div class="row' + (cls ? " " + cls : "") + '"><span>' + label + '</span><b>' + value + '</b></div>';
+  }
+  function sect(t) { return '<div class="sect">' + t + '</div>'; }
+
+  function read() {
+    function num(id) {
+      var el = document.getElementById(id);
+      return el.value === "" ? "" : el.value;
+    }
+    return {
+      vested: num("vested"),
+      savings: num("savings"),
+      locked: num("locked"),
+      income: num("income"),
+      prior: num("prior"),
+      years: num("years"),
+      ret: num("ret"),
+      infl: num("infl"),
+      bank: num("bank"),
+      yieldPct: num("yield"),
+      age: document.getElementById("age").value,
+      fullCash: document.getElementById("fullCash").checked
+    };
+  }
+
+  function render() {
+    var out = document.getElementById("out");
+    var r = window.TBIResign.compute(read());
+    if (r.error) {
+      out.innerHTML = '<p class="err">' + esc(r.error) + '</p>';
+      return;
+    }
+    var h = "";
+    /* After the retirement-table tax on the vested lump. The two-thirds
+       that buys an income is counted at face value; that income is taxed
+       later, and the page says so. A fund under R360 000 is one lump of
+       every pot, so the vested piece cannot be split out. */
+    var insideToday = r.wholeFund ? r.today.grown : (r.fullCash ? r.today.lumpNet : r.today.lumpNet + r.today.rest);
+    var gap = insideToday - r.today.equity;
+    if (r.vested <= 0) {
+      h += row("No vested pot to cash", "The decision is only the savings pot", "hero");
+    } else if (gap >= 0) {
+      h += row("Leaving the vested pot is ahead, in today’s rands, after the lump-sum tax", money(gap), "hero");
+    } else {
+      h += row("Cashing it and investing the proceeds is ahead, in today’s rands", money(-gap), "hero");
+    }
+    h += row("Paid to you today if you cash the vested pot", money(r.wCash));
+    h += row("Tax withheld on that pot", money(r.wTax) + (r.vested > 0 ? " · " + (Math.round(r.wTax / r.vested * 1000) / 10).toString().replace(".", ",") + "%" : ""));
+    h += row("Same pot left inside, before retirement-day tax, in today’s rands", money(r.today.grown));
+    h += row("Same pot after the lump-sum tax, in today’s rands", money(insideToday));
+    h += row("The after-tax cash, invested, in today’s rands", money(r.today.equity));
+    h += row("The after-tax cash, left in the bank, in today’s rands", money(r.today.bank));
+
+    if (r.vested > 0 && gap > 0) {
+      h += row("What the gap is", "The fund pays no dividend tax and no capital gains tax while the money stays. Cashing pays the withdrawal table now.", "punch");
+    } else if (r.vested > 0 && gap < 0) {
+      h += row("What the gap is", "On these rates the taxable account finishes ahead of the fund. Check the return and the yield before trusting that.", "warn");
+    }
+
+    var roomSpent = Math.max(0, r.roomIfKeep - r.roomIfCash);
+    if (r.vested > 0 && roomSpent > 0) {
+      h += row("Tax-free retirement room this cash-out spends", money(roomSpent) + " of " + money(r.roomIfKeep), r.roomIfCash === 0 ? "warn" : "");
+    }
+
+    h += sect("If you cash the vested pot");
+    h += row("Withdrawal tax", money(r.wTax));
+    h += row("Cash in hand", money(r.wCash));
+    h += row("Tax-free room left afterwards", money(r.roomIfCash));
+    if (r.vested > 0) {
+      h += sect("If that cash is invested for " + r.years + " years");
+      h += row("In a taxable account, after dividend tax and CGT", money(r.equity.net));
+      h += row("Capital gain, then the taxable 40%", money(r.equity.gain) + " · " + money(r.equity.inclusion));
+      h += row("Capital gains tax, on top of this year’s income", money(r.equity.cgt));
+      h += row("In the bank, after interest tax", money(r.bankRes.value));
+      h += row("Interest tax paid over the years", money(r.bankRes.taxPaid));
+    }
+
+    h += sect("The savings pot, if you take it too");
+    if (r.savings <= 0) {
+      h += row("Savings pot", "Nothing in it");
+    } else if (r.sBlocked) {
+      h += row("Not paid out", "Under R2 000. It stays in the fund.", "warn");
+    } else {
+      h += row("Marginal rate on the next rand", r.marginal + "%");
+      h += row("Tax on the savings withdrawal", money(r.sTax));
+      h += row("Cash from the savings pot", money(r.sCash));
+    }
+
+    h += sect("If you leave the vested pot");
+    h += row("The vested pot at retirement", money(r.grown) + " · " + money(r.today.grown) + " today");
+    if (r.wholeFund) {
+      h += row("The whole fund can come out in cash", money(r.fundAtRetire) + " is under R360 000", "punch");
+      h += row("Tax on that lump sum", money(r.lumpTax));
+      h += row("Cash at retirement, after that tax", money(r.lumpNet) + " · " + money(r.today.lumpNet) + " today");
+    } else if (r.fullCash) {
+      h += row("Vested pot taken in full, as you said", money(r.lump));
+      h += row("Tax on that lump sum", money(r.lumpTax));
+      h += row("Cash from the vested pot", money(r.lumpNet) + " · " + money(r.today.lumpNet) + " today");
+      h += row("Retirement pot, still locked, buys an income", money(r.lockedGrown) + " · " + money(r.today.lockedGrown) + " today");
+    } else {
+      h += row("One-third lump sum", money(r.lump));
+      h += row("Tax on that lump sum", money(r.lumpTax));
+      h += row("Lump sum after tax", money(r.lumpNet) + " · " + money(r.today.lumpNet) + " today");
+      h += row("The other two-thirds, to buy an income", money(r.rest) + " · " + money(r.today.rest) + " today");
+      h += row("Retirement pot, still locked, buys an income", money(r.lockedGrown) + " · " + money(r.today.lockedGrown) + " today");
+    }
+    if (!r.wholeFund && r.savings > 0) {
+      h += row("Savings pot if left, before its own tax", money(r.savingsGrown) + " · " + money(r.today.savingsGrown) + " today");
+      h += row("Tax if that savings pot is the only lump sum", money(r.savTaxOnly));
+      h += row("Tax if it is taken after the vested lump sum", money(r.savTaxAfterLump));
+    }
+    if (r.vested > 0 && !r.wholeFund) {
+      h += row("Tax on the savings pot if you had cashed the vested one", money(r.savTaxIfVestedCashed));
+    }
+    h += row("Tax-free room if you never cash on the way out", money(r.roomIfKeep));
+
+    if (r.wBands.length) {
+      h += '<details><summary>Withdrawal tax, band by band</summary><table><thead><tr><th>Aggregate</th><th>This pot</th><th>Rate</th><th>Tax</th></tr></thead><tbody>';
+      r.wBands.forEach(function (b) {
+        h += "<tr><td>" + money(b.from) + " – " + (b.to > 1e12 ? "above" : money(b.to)) + "</td><td>" + money(b.slice) + "</td><td>" + b.rate + "%</td><td>" + money(b.tax) + "</td></tr>";
+      });
+      h += "</tbody></table></details>";
+    }
+    out.innerHTML = h;
+  }
+
+  ids.forEach(function (id) {
+    document.getElementById(id).addEventListener("input", render);
+    document.getElementById(id).addEventListener("change", render);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
